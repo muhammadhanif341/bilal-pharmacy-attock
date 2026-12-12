@@ -1,7 +1,8 @@
 'use strict';
 const http = require('node:http');
 const path = require('node:path');
-const { ROOT, DATA_DIR, SHOWCASE, PRODUCT_UPLOADS } = require('./lib/db');
+const { ROOT, DATA_DIR, SHOWCASE } = require('./lib/db');
+const { sendImage } = require('./lib/files');
 const { HttpError, readJson, sendJson, serveFile } = require('./lib/http');
 const { ensureAdminPassword, isSignedIn } = require('./lib/auth');
 const seed = require('./lib/seed');
@@ -27,7 +28,8 @@ const SECURITY_HEADERS = {
 };
 
 function clientIp(req) {
-  const forwarded = process.env.TRUST_PROXY && req.headers['x-forwarded-for'];
+  // Vercel sets this header itself, so it can be believed there
+  const forwarded = (process.env.TRUST_PROXY || process.env.VERCEL) && req.headers['x-forwarded-for'];
   return forwarded ? forwarded.split(',').pop().trim() : req.socket.remoteAddress;
 }
 
@@ -69,7 +71,7 @@ function handlePage(req, res, url) {
     throw new HttpError(400, 'Bad address.');
   }
   if (pathname.startsWith('/uploads/')) {
-    if (serveFile(res, PRODUCT_UPLOADS, pathname.slice('/uploads/'.length), 'public, max-age=86400')) return;
+    if (sendImage(res, pathname.slice('/uploads/'.length), 'product', 'public, max-age=86400')) return;
     throw new HttpError(404, 'Not found.');
   }
   const cache = pathname.startsWith('/images/') ? 'public, max-age=3600' : 'no-cache';
@@ -95,7 +97,8 @@ const server = http.createServer(async (req, res) => {
 });
 
 seed();
-if (!SHOWCASE) ensureAdminPassword();
+// On Vercel a made-up password could never be read, so wait for one to be set there
+if (!SHOWCASE && (!process.env.VERCEL || (process.env.ADMIN_PASSWORD || '').length >= 8)) ensureAdminPassword();
 
 if (require.main === module) {
   const port = Number(process.env.PORT) || 3000;

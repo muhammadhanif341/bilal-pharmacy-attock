@@ -90,6 +90,7 @@ Approved refunds are paid in cash, bank transfer or mobile wallet within **7 wor
 
 - We collect your name, phone, address, order details and prescription **only to process and deliver your order**.
 - Prescriptions are confidential and seen only by our pharmacy staff.
+- Our online store keeps this information with the companies that host the website and its database.
 - We do not sell your information to anyone. We share your name, phone and address only with the delivery rider or courier.
 - To correct or delete your information, contact us on 0315-3333040. We may keep records that the law requires a pharmacy to keep.
 

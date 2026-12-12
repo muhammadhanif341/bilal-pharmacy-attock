@@ -57,7 +57,17 @@ On your own computer the store is only visible to that computer. To make it publ
 
 Use HTTPS (most hosts provide it).
 
-**On Vercel** there is no lasting disk, so the store runs as a showcase: customers browse and send their order on WhatsApp. Product reviews are sent to the shop on WhatsApp too. Online checkout, order tracking, prescription upload, published reviews and the admin panel stay off there until the store is given a database. To see this mode on your own computer, set `SHOWCASE=1` before starting.
+### On Vercel
+
+Vercel keeps no files, so there the store needs an online database. It works with [Turso](https://vercel.com/marketplace/tursocloud), which has a free plan.
+
+1. In the Vercel project, add the **Turso Cloud** integration and connect a database to the project. It adds `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` for you.
+2. Under **Settings > Environment Variables**, add `ADMIN_PASSWORD`: a long password of your own (8 characters or more).
+3. Deploy again. The first visit fills the empty database with the categories and starting products.
+
+Orders, reviews, settings and uploaded photos are then kept in that database. It is separate from the `data` folder on your computer: the two do not copy to each other, so use one of them for real orders.
+
+Without a database the Vercel copy runs as a showcase: customers browse, and send orders and reviews on WhatsApp. To see that mode on your own computer, set `SHOWCASE=1` before starting.
 
 ## For developers
 
@@ -70,6 +80,6 @@ node --test
 | `server.js` | Web server and routes |
 | `lib/` | Database, sign in, store API, admin API, starting product list |
 | `public/` | Store pages, admin panel, images |
-| `test/` | API tests |
+| `test/`, `test-helpers/` | Tests, and a stand-in for the online database |
 
 Photo credits for the placeholder pictures are in `public/images/stock/CREDITS.txt`.
