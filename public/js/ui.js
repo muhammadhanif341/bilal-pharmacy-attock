@@ -70,5 +70,21 @@
       </article>`;
   }
 
-  window.BPUI = { icon, discount, freeDelivery, productCard };
+  /** The cart written out as a WhatsApp message, for when the store cannot take orders itself. */
+  function orderMessage(lines) {
+    const { money } = window.BP;
+    const items = lines.map((l) => `${l.qty} x ${l.name} (${money(l.price * l.qty)})`);
+    const total = lines.reduce((sum, l) => sum + l.price * l.qty, 0);
+    return [
+      'Assalam o Alaikum, I want to order:',
+      ...items,
+      `Items total: ${money(total)}`,
+      ...(lines.some((l) => l.rx) ? ['I will send a photo of my prescription.'] : []),
+      '',
+      'My name:',
+      'My address:',
+    ].join('\n');
+  }
+
+  window.BPUI = { icon, discount, freeDelivery, productCard, orderMessage };
 })();

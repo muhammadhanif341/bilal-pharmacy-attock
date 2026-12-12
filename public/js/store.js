@@ -401,10 +401,37 @@
     };
   }
 
+  /** A page that hands the visitor to WhatsApp, for a store that cannot keep what they send. */
+  function whatsappPage(heading, lead, message, button, extra = '') {
+    return {
+      title: `${heading} | Bilal Pharmacy`,
+      html: `
+        <div class="wrap page narrow">
+          ${crumbs([['Home', '/'], [heading]])}
+          <h1>${heading}</h1>
+          <p class="lead">${lead}</p>
+          <div class="card">
+            ${extra}
+            <a class="btn large block" target="_blank" rel="noopener" href="${esc(whatsapp(message))}">${icon('chat')}${button}</a>
+          </div>
+        </div>`,
+    };
+  }
+
   async function checkoutPage() {
     const lines = await cartLines();
     if (!lines.length) {
       return { title: 'Checkout | Bilal Pharmacy', html: `<div class="wrap page">${emptyBox('Your cart is empty', 'Add items before checking out.')}</div>` };
+    }
+    if (store.online_orders === false) {
+      return whatsappPage(
+        'Order on WhatsApp',
+        'Your list is ready. Send it to us, add your name and address, and we will confirm and deliver.',
+        window.BPUI.orderMessage(lines),
+        'Send my order on WhatsApp',
+        `<ul>${lines.map((l) => `<li>${l.qty} × ${esc(l.name)}: ${money(l.price * l.qty)}</li>`).join('')}</ul>
+         <p><strong>Items total: ${money(total(lines))}</strong>. The delivery charge depends on your area.</p>`
+      );
     }
     const s = store.settings;
     const needsRx = lines.some((l) => l.rx);
@@ -543,6 +570,9 @@
   }
 
   function trackPage() {
+    if (store.online_orders === false) {
+      return whatsappPage('Track your order', 'Ask us about your order on WhatsApp.', 'Assalam o Alaikum, where is my order?', 'Ask about my order');
+    }
     const STEPS = [['new', 'Order received'], ['confirmed', 'Confirmed by our staff'], ['packed', 'Packed'], ['out_for_delivery', 'Out for delivery'], ['delivered', 'Delivered']];
     return {
       title: 'Track your order | Bilal Pharmacy',
@@ -599,6 +629,14 @@
   }
 
   function prescriptionPage() {
+    if (store.online_orders === false) {
+      return whatsappPage(
+        'Send your prescription',
+        'Send us a clear photo on WhatsApp. Our pharmacist reads it, tells you the price, and we deliver.',
+        'Assalam o Alaikum, I am sending my prescription.',
+        'Send prescription on WhatsApp'
+      );
+    }
     return {
       title: 'Send your prescription | Bilal Pharmacy',
       html: `

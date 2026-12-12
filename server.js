@@ -1,7 +1,7 @@
 'use strict';
 const http = require('node:http');
 const path = require('node:path');
-const { ROOT, DATA_DIR, PRODUCT_UPLOADS } = require('./lib/db');
+const { ROOT, DATA_DIR, SHOWCASE, PRODUCT_UPLOADS } = require('./lib/db');
 const { HttpError, readJson, sendJson, serveFile } = require('./lib/http');
 const { ensureAdminPassword, isSignedIn } = require('./lib/auth');
 const seed = require('./lib/seed');
@@ -32,6 +32,15 @@ function clientIp(req) {
 }
 
 async function handleApi(req, res, url) {
+  // Nothing sent to a showcase would be kept, so it is turned away with the way that does work
+  if (SHOWCASE && req.method !== 'GET') {
+    throw new HttpError(
+      503,
+      url.pathname.startsWith('/api/admin/')
+        ? 'The admin panel is not switched on for this online copy. Use it on the shop computer.'
+        : 'Online orders are not switched on yet. Please order on WhatsApp.'
+    );
+  }
   for (const r of routes) {
     const match = r.method === req.method && r.regex.exec(url.pathname);
     if (!match) continue;
@@ -86,7 +95,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 seed();
-ensureAdminPassword();
+if (!SHOWCASE) ensureAdminPassword();
 
 if (require.main === module) {
   const port = Number(process.env.PORT) || 3000;
