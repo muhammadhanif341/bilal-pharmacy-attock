@@ -1,0 +1,153 @@
+/* Bilal Pharmacy design system: pharmacy green and trust blue,
+   with the shop's yellow price sticker as the one bright accent. */
+:root {
+  --sign: #0b3b2c;
+  --sign-deep: #07281e;
+  --green: #15803d;
+  --green-dark: #11632f;
+  --mint: #e6f4ec;
+  --shelf: #f4f9f6;
+  --white: #ffffff;
+  --navy: #0e2a20;
+  --ink: #1b2b25;
+  --muted: #52665d;
+  --blue: #0369a1;
+  --blue-dark: #075985;
+  --sticker: #ffd531;
+  --line: #e0ebe4;
+  --line-strong: #7d968a;
+  --danger: #b91c1c;
+
+  --display: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans: 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+
+  --radius-s: 10px;
+  --radius: 16px;
+  --radius-l: 28px;
+  --shadow: 0 1px 2px rgb(11 59 44 / 0.05), 0 8px 24px rgb(11 59 44 / 0.07);
+  --shadow-l: 0 2px 6px rgb(7 40 30 / 0.08), 0 24px 60px rgb(7 40 30 / 0.18);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--display);
+  color: var(--navy);
+  line-height: 1.15;
+  letter-spacing: -0.018em;
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); font-weight: 800; }
+h2 { font-size: clamp(1.45rem, 2.8vw, 2.1rem); font-weight: 800; }
+h3 { font-size: 1.12rem; font-weight: 700; }
+p { margin: 0 0 1em; }
+
+a { color: var(--blue); }
+img { max-width: 100%; display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.icon { width: 20px; height: 20px; flex: none; }
+
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 22px;
+  border: 1.5px solid var(--green);
+  border-radius: 12px;
+  background: var(--green);
+  color: var(--white);
+  font: 700 0.98rem/1.2 var(--display);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s, border-color 0.18s, color 0.18s, box-shadow 0.18s, transform 0.18s;
+}
+.btn:hover { background: var(--green-dark); border-color: var(--green-dark); box-shadow: 0 8px 18px rgb(21 128 61 / 0.25); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
+.btn.secondary { background: var(--white); color: var(--green-dark); }
+.btn.secondary:hover { background: var(--mint); box-shadow: none; }
+.btn.accent { background: var(--sticker); border-color: var(--sticker); color: #251d00; }
+.btn.accent:hover { background: #ffe066; border-color: #ffe066; box-shadow: 0 8px 22px rgb(255 213 49 / 0.35); }
+.btn.ghost { background: transparent; border-color: rgb(255 255 255 / 0.55); color: var(--white); }
+.btn.ghost:hover { background: rgb(255 255 255 / 0.12); border-color: var(--white); box-shadow: none; }
+.btn.danger { background: var(--white); border-color: var(--danger); color: var(--danger); }
+.btn.danger:hover { background: #fdeeed; box-shadow: none; }
+.btn.small { min-height: 38px; padding: 6px 14px; font-size: 0.9rem; border-radius: 10px; }
+.btn.large { min-height: 54px; padding: 14px 28px; font-size: 1.05rem; border-radius: 14px; }
+.btn.block { width: 100%; }
+
+label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
+input, select, textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  font: 400 1rem/1.4 var(--sans);
+}
+textarea { min-height: 96px; resize: vertical; }
+input[type='checkbox'], input[type='radio'] {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 2px 0 0;
+  flex: none;
+  accent-color: var(--green);
+}
+.field { margin-bottom: 16px; }
+.hint { color: var(--muted); font-size: 0.88rem; margin: 6px 0 0; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; margin-bottom: 12px; cursor: pointer; }
+
+.form-error {
+  border: 1px solid #f3b9b5;
+  border-radius: 12px;
+  background: #fdeeed;
+  color: #7f1212;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.form-error:empty { display: none; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  transform: translate(-50%, 12px);
+  max-width: min(92vw, 440px);
+  padding: 13px 20px;
+  border-radius: 12px;
+  background: var(--sign-deep);
+  color: var(--white);
+  box-shadow: var(--shadow-l);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s, transform 0.18s;
+  z-index: 70;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.error { background: var(--danger); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

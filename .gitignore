@@ -1,0 +1,14 @@
+# Live shop data: database, admin password, customer prescriptions. Never publish.
+data/
+node_modules/
+*.log
+
+# Old copies of the design kept on this computer
+backup-*/
+
+# Editor tool settings
+.claude/
+
+# Secrets, if any are added later
+.env
+.env.*

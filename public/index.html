@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bilal Pharmacy, Attock: medicines and more, delivered home</title>
+  <meta name="description" content="Order medicines, cosmetics, medical devices, perfumes, watches, food and more from Bilal Pharmacy on Burq Road, Attock. Home delivery and cash on delivery.">
+  <meta name="theme-color" content="#0b3b2c">
+  <link rel="icon" href="/images/brand/logo-b.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Noto+Nastaliq+Urdu:wght@600&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/store.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="topbar">
+    <div class="wrap topbar-row">
+      <p id="announce"></p>
+      <p class="topbar-contact" id="topbar-contact"></p>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="wrap header-row">
+      <a class="brand" href="/">
+        <img src="/images/brand/logo-b.jpg" alt="" width="48" height="48">
+        <span>
+          <span class="brand-name">Bilal Pharmacy</span>
+          <span class="brand-urdu" lang="ur" dir="rtl">بلال فارمیسی</span>
+        </span>
+      </a>
+
+      <div class="search-box" id="search-box">
+        <form class="search" id="search" role="search">
+          <span data-icon="search"></span>
+          <input type="search" name="q" placeholder="Search medicines, perfumes, watches…" aria-label="Search products" autocomplete="off">
+          <button type="submit">Search</button>
+        </form>
+        <div class="suggest" id="suggest" hidden></div>
+      </div>
+
+      <nav class="header-actions" aria-label="Your order">
+        <a class="action wide-only" href="/prescription"><span data-icon="rx"></span><span><small>Upload</small>Prescription</span></a>
+        <a class="action wide-only" href="/track"><span data-icon="truck"></span><span><small>Track</small>My order</span></a>
+        <a class="action cart-link" href="/cart"><span data-icon="bag"></span><span class="cart-word">Cart</span><span class="cart-count" id="cart-count">0</span></a>
+      </nav>
+    </div>
+
+    <nav class="catbar" id="catbar" aria-label="Categories">
+      <div class="wrap catbar-row">
+        <button class="all-cats" id="all-cats" type="button" aria-expanded="false" aria-controls="mega"><span data-icon="grid"></span>All categories<span data-icon="down"></span></button>
+        <div class="catbar-links" id="placards"></div>
+      </div>
+      <div class="mega" id="mega" hidden></div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap page" aria-busy="true"><p class="sr-only">Loading the store…</p><div class="skeleton"></div></div>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <dialog class="drawer" id="drawer" aria-labelledby="drawer-title"></dialog>
+
+  <a class="wa-button" id="wa-button" target="_blank" rel="noopener" hidden><span data-icon="chat"></span>Order on WhatsApp</a>
+
+  <nav class="tabbar" aria-label="Quick links">
+    <a href="/"><span data-icon="home"></span>Home</a>
+    <a href="/shop"><span data-icon="grid"></span>Shop</a>
+    <a href="/prescription"><span data-icon="rx"></span>Prescription</a>
+    <a href="/cart"><span data-icon="bag"></span>Cart<span class="cart-count">0</span></a>
+    <a id="tab-wa" href="https://wa.me/923153333040" target="_blank" rel="noopener"><span data-icon="chat"></span>WhatsApp</a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p style="padding:20px">Please turn on JavaScript to shop, or order on WhatsApp: 0315-3333040.</p></noscript>
+  <script src="/js/common.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/gallery.js"></script>
+  <script src="/js/departments.js"></script>
+  <script src="/js/showcase.js"></script>
+  <script src="/js/reveal.js"></script>
+  <script src="/js/pills.js"></script>
+  <script src="/js/product.js"></script>
+    <script src="/js/reviews.js"></script>
+  <script src="/js/arc.js"></script>
+  <script src="/js/megamenu.js"></script>
+  <script src="/js/store.js"></script>
+</body>
+</html>
