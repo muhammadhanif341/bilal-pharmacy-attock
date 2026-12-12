@@ -39,7 +39,8 @@ test('the shop can be browsed and says to order on WhatsApp', async () => {
   assert.equal(store.categories.length, 16);
   const page = (await get('/api/products/lattafa-ajwad')).data;
   assert.equal(page.product.name, 'Lattafa Ajwad');
-  assert.equal(page.reviews, undefined, 'reviews need a lasting database');
+  assert.equal(page.reviews.whatsapp, true, 'the reviews section shows, and sends reviews on WhatsApp');
+  assert.equal(page.reviews.count, 0);
   assert.equal((await get('/')).status, 200);
   assert.equal((await get('/api/rules')).status, 200);
 });

@@ -1126,7 +1126,7 @@ describe('customer reviews', () => {
     for (const file of ['common.js', 'ui.js', 'reviews.js']) {
       vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'public', 'js', file), 'utf8'), context);
     }
-    return { BPReviews: window.BPReviews, stopped, run: (now) => frame(now) };
+    return { BPReviews: window.BPReviews, window, stopped, run: (now) => frame(now) };
   };
   const { BPReviews } = load();
 
@@ -1161,6 +1161,41 @@ describe('customer reviews', () => {
     assert.match(css, /\.is-empty \.rarc-avatar \{ position: absolute; left: -36px; top: -36px; \}/, 'circles sit on the curve');
     const phone = css.slice(css.indexOf('/* Customer reviews'));
     assert.match(phone.slice(phone.indexOf('@media (max-width: 800px)')), /\.rarc\.is-empty \{ flex-direction: column; \}/);
+  });
+
+  const online = { count: 0, average: 0, stars: [0, 0, 0, 0, 0], list: [], whatsapp: true };
+
+  test('the online copy shows the section and asks for the review on WhatsApp', () => {
+    const markup = BPReviews.html(online);
+    assert.match(markup, /No reviews yet/);
+    assert.match(markup, /Send review on WhatsApp/);
+    assert.doesNotMatch(markup, /name="phone"/, 'no phone number is collected');
+    assert.doesNotMatch(markup, /shows here after our staff/, 'it does not promise to publish');
+    const message = BPReviews.reviewMessage({ name: 'Lattafa Ajwad' }, 4, 'Lasts all day long.', 'BP123456');
+    assert.match(message, /My review of Lattafa Ajwad/);
+    assert.match(message, /★★★★☆ \(4 out of 5\)/);
+    assert.match(message, /Order number: BP123456/);
+    assert.doesNotMatch(BPReviews.reviewMessage({ name: 'X' }, 5, 'Very nice item.', ''), /Order number/);
+  });
+
+  test('sending on the online copy opens WhatsApp only when stars and words are given', async () => {
+    const opened = [];
+    const page = load();
+    page.window.open = (url) => opened.push(url);
+    const el = section([]);
+    page.BPReviews.start(el.root, { slug: 'x', name: 'Lattafa Ajwad' }, online, (text) => 'wa:' + text);
+    const send = () => el.form.on.submit({ preventDefault() {} });
+
+    el.stars[4].radio.on.change();
+    el.fields.text.value = 'short';
+    await send();
+    assert.match(el.error.textContent, /at least 10/);
+    assert.equal(opened.length, 0);
+
+    el.fields.text.value = 'Lasts the whole day.';
+    await send();
+    assert.equal(opened.length, 1);
+    assert.match(opened[0], /^wa:My review of Lattafa Ajwad/);
   });
 
   test('nothing is shown when the store server does not send reviews', () => {

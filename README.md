@@ -57,7 +57,7 @@ On your own computer the store is only visible to that computer. To make it publ
 
 Use HTTPS (most hosts provide it).
 
-**On Vercel** there is no lasting disk, so the store runs as a showcase: customers browse and send their order on WhatsApp. Online checkout, order tracking, prescription upload, reviews and the admin panel stay off there until the store is given a database. To see this mode on your own computer, set `SHOWCASE=1` before starting.
+**On Vercel** there is no lasting disk, so the store runs as a showcase: customers browse and send their order on WhatsApp. Product reviews are sent to the shop on WhatsApp too. Online checkout, order tracking, prescription upload, published reviews and the admin panel stay off there until the store is given a database. To see this mode on your own computer, set `SHOWCASE=1` before starting.
 
 ## For developers
 

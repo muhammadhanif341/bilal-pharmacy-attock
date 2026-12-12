@@ -331,7 +331,7 @@
       title: `${p.name} | Bilal Pharmacy`,
       mount() {
         const stopProduct = window.BPProduct.start(main);
-        const stopReviews = window.BPReviews.start(main.querySelector('#reviews'), p, reviews);
+        const stopReviews = window.BPReviews.start(main.querySelector('#reviews'), p, reviews, whatsapp);
         return () => {
           stopProduct?.();
           stopReviews?.();

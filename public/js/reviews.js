@@ -127,7 +127,20 @@
       </div>`;
   }
 
-  function emptyHtml() {
+  /** A review written out as a WhatsApp message, for a store that cannot keep it. */
+  function reviewMessage(product, rating, text, code) {
+    return [
+      `My review of ${product.name}:`,
+      `${'★'.repeat(rating)}${'☆'.repeat(5 - rating)} (${rating} out of 5)`,
+      text,
+      ...(code ? [`Order number: ${code}`] : []),
+    ].join('\n');
+  }
+
+  function emptyHtml(whatsapp) {
+    const how = whatsapp
+      ? ['Give your stars', 'Write a few words', 'Send it to us on WhatsApp']
+      : ['Enter your order number', 'Give your stars and a few words', 'It shows here after our staff check it'];
     const ghosts = [-2, -1, 0, 1, 2]
       .map((off, i) => {
         const at = place(off, false);
@@ -140,18 +153,18 @@
         <div class="rarc-read">
           ${stars(0, 'large')}
           <h3>No reviews yet</h3>
-          <p>Bought this from us? Tell the next customer how it was.</p>
+          <p>${whatsapp ? 'Bought this from us? Tell us how it was.' : 'Bought this from us? Tell the next customer how it was.'}</p>
           <ol class="rarc-how">
-            <li>Enter your order number</li>
-            <li>Give your stars and a few words</li>
-            <li>It shows here after our staff check it</li>
+            ${how.map((step) => `<li>${step}</li>`).join('')}
           </ol>
           <button type="button" class="btn" data-write>Write the first review</button>
         </div>
       </div>`;
   }
 
-  function formHtml() {
+  function formHtml(whatsapp) {
+    const code = (label) =>
+      `<div class="field"><label for="review-code">${label}</label><input id="review-code" name="code" placeholder="BP123456" autocomplete="off"></div>`;
     return `
       <form class="review-form" id="review-form" novalidate hidden>
         <fieldset class="review-rate">
@@ -164,22 +177,26 @@
           <p class="review-word" aria-live="polite">Tap a star</p>
         </fieldset>
         <div class="review-fields">
-          <div class="two">
-            <div class="field"><label for="review-code">Order number</label><input id="review-code" name="code" placeholder="BP123456" autocomplete="off"></div>
+          ${
+            whatsapp
+              ? code('Order number (if you have it)')
+              : `<div class="two">
+            ${code('Order number')}
             <div class="field"><label for="review-phone">Mobile number used</label><input id="review-phone" name="phone" type="tel" placeholder="0315 1234567" autocomplete="tel"></div>
-          </div>
+          </div>`
+          }
           <div class="field">
             <label for="review-text">Your review</label>
             <textarea id="review-text" name="text" rows="4" maxlength="600" placeholder="What did you like, or not like?"></textarea>
           </div>
-          <p class="hint">Only your first name and delivery area are shown. Your phone number is never shown.</p>
+          <p class="hint">${whatsapp ? 'WhatsApp opens with your review written out. Press send there.' : 'Only your first name and delivery area are shown. Your phone number is never shown.'}</p>
           <div class="form-error" role="alert"></div>
-          <button class="btn large" type="submit">Send review</button>
+          <button class="btn large" type="submit">${whatsapp ? 'Send review on WhatsApp' : 'Send review'}</button>
         </div>
       </form>
       <div class="review-sent" role="status" hidden>
-        <strong>Thank you, your review is in.</strong>
-        <p>It will show on this page after our staff check it.</p>
+        <strong>${whatsapp ? 'Thank you. Now press send in WhatsApp.' : 'Thank you, your review is in.'}</strong>
+        <p>${whatsapp ? 'Your review reaches the shop once you send the message.' : 'It will show on this page after our staff check it.'}</p>
       </div>`;
   }
 
@@ -189,11 +206,11 @@
     return `
       <section class="reviews" id="reviews" aria-labelledby="reviews-title">
         <div class="reviews-head">
-          <div><h2 id="reviews-title">Customer reviews</h2><p>Only customers who received this product can review it.</p></div>
+          <div><h2 id="reviews-title">Customer reviews</h2><p>${reviews.whatsapp ? 'Bought this from us? Send your review to the shop on WhatsApp.' : 'Only customers who received this product can review it.'}</p></div>
           ${has ? '<button type="button" class="btn" data-write>Write a review</button>' : ''}
         </div>
-        ${has ? scoreHtml(reviews) + arcHtml(reviews.list) : emptyHtml()}
-        ${formHtml()}
+        ${has ? scoreHtml(reviews) + arcHtml(reviews.list) : emptyHtml(reviews.whatsapp)}
+        ${formHtml(reviews.whatsapp)}
       </section>`;
   }
 
@@ -321,7 +338,7 @@
     };
   }
 
-  function startForm(section, product) {
+  function startForm(section, product, whatsapp) {
     const form = section.querySelector('.review-form');
     const sent = section.querySelector('.review-sent');
     const error = form.querySelector('.form-error');
@@ -348,6 +365,7 @@
           form.elements.namedItem('code').value ||= saved.code;
           form.elements.namedItem('phone').value ||= saved.phone;
         }
+        // (On the online copy there is no phone box, and nothing is ever saved for it)
       } catch {}
       form.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
@@ -358,6 +376,18 @@
       error.textContent = '';
       if (!chosen) {
         error.textContent = 'Choose a star rating from 1 to 5.';
+        return;
+      }
+      if (whatsapp) {
+        const comment = form.elements.namedItem('text').value.trim();
+        if (comment.length < 10) {
+          error.textContent = 'Enter your review (at least 10 characters).';
+          return;
+        }
+        const code = form.elements.namedItem('code').value.trim();
+        window.open(whatsapp(reviewMessage(product, chosen, comment, code)), '_blank', 'noopener');
+        form.hidden = true;
+        sent.hidden = false;
         return;
       }
       const button = form.querySelector('[type=submit]');
@@ -383,13 +413,13 @@
   }
 
   /** Wires up the section. Returns a function that tidies up when the visitor leaves. */
-  function start(section, product, reviews) {
+  function start(section, product, reviews, whatsapp) {
     if (!section) return null;
-    const open = startForm(section, product);
+    const open = startForm(section, product, reviews.whatsapp ? whatsapp : null);
     if (new URLSearchParams(window.location.search).has('review')) open();
     const arc = section.querySelector('.rarc:not(.is-empty)');
     return arc ? startArc(arc, reviews.list) : null;
   }
 
-  window.BPReviews = { stars, initials, offset, place, readingTime, html, start };
+  window.BPReviews = { reviewMessage, stars, initials, offset, place, readingTime, html, start };
 })();
